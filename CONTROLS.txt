@@ -1,0 +1,170 @@
+STRADA    /    PASSO DEL VENTO
+ALTA    /    Five road cars   •   Windows x64
+
+Run Strada.exe. Keep its .pck, StradaPhysics.dll, data_Strada_windows_x86_64
+and Licenses folders beside it. The game starts at the timing line.
+
+1   Porsche 911 GT3 RS     2   Nissan GT-R R35     3   Corvette C7 Stingray
+4   Honda NSX NA1          5   Nissan Skyline GT-R C110
+
+Use the number row while stopped or paused. A change respawns at your
+current section, resets damage and timing, and briefly reloads the car.
+Please allow the model to load before driving. Esc resumes from pause.
+You can also start a particular car using a Drive shortcut in this folder.
+Use Time attack.cmd to start a timed run from the cockpit.
+Advanced launch example   Strada.exe -- --car=c7 --start=1450 --inside
+Codes   rs    r35    c7    nsx    c110
+
+W / Up             Apply throttle progressively
+S / Down / Space   Apply the brakes
+Wheel up / down    Adjust a held pedal setting by 5 percentage points per notch
+Shift + wheel      Fine adjustment by 1 point
+Ctrl + wheel       Fast adjustment by 20 points
+Middle click       Release both pedals and coast
+Thumb wheel        Fine 1% trim via left / right horizontal scroll
+Left click held    Service brake. Cancels the stored pedal
+Back held          Hold the steering angle while repositioning the mouse in Auto
+Forward held       Full throttle in Auto. Release to resume stored positive demand
+Back / Forward     Shift down / up in Manual
+F4                 Toggle the neutral catch
+F5                 Cycle haptics through Driving, Off and Coast only
+F6                 Test haptics through Windows or the MX Master 4 motor
+Shift + F6         Preview next cue while parked, show or hide telemetry driving
+F7                 Turn MX Master 4 wheel control on or off
+Shift + F7         Choose free-spin or a fixed light ratchet
+Minus / Plus       Adjust light clicks by one point (2–15%, initially 6%)
+Shift + F10        Link or unlink the MX thumb panel to traction control
+L                  Toggle time attack and free driving
+J                  Pause and show your records for each car. J again to close
+Mouse              Move sideways to set the steering angle. Hold still to maintain it.
+Right click        Centre mouse steering
+A / D or arrows    Override mouse steering temporarily. Release to hand back
+[ and ]            Adjust mouse sensitivity
+Comma and period   Shorten or lengthen steering smoothing
+M                  Toggle automatic or manual transmission
+E / Q              Upshift / downshift
+Q at rest in 1st   Select reverse. Press W to move backwards.
+E at rest in R     Select first
+B / T / Y          Toggle ABS, traction control and stability assistance separately
+C                  Cycle close chase, high chase and cockpit
+Tab                Hold in chase for a front three-quarter tracking view
+Tab + left drag    Orbit a stopped car in either chase view. Release Tab to drive.
+F2                 Toggle the camera finish, shutter and tracking focus
+F3                 Toggle driver movement, corner gaze and extra speed FOV
+R                  Repair and recover by the current rail. Invalidates the lap.
+Home               Restart at the timing line
+H / F1             Hide instruments / show the control reference
+V                  Toggle VSync if you notice screen tearing
+F11                Toggle fullscreen
+Esc or P           Pause and release the pointer. Esc or left click resumes.
+Enter while paused Exit
+
+Scroll up for throttle and down for braking. The number above the steering
+bar shows your target. At zero, let the wheel stop briefly, then scroll again
+to switch pedals. Reverse direction to leave zero immediately. Shift, Ctrl
+and the thumb wheel bypass the catch for direct adjustment. The setting
+holds until changed. A keyboard pedal, pause, focus loss or a reset clears it.
+The ABS and traction controller still act on the car.
+
+TIME ATTACK
+
+L takes you to the grid. The clock starts with throttle or movement. Drive
+the complete route in the forward direction. Sector splits compare with your
+best lap for this car and start type. Crossing the line starts a flying lap.
+Leaving the road with the car centre or hitting a rail invalidates the lap.
+Keep driving through the line for another flying lap or use Home or R for a
+standing start. Changing cars during time attack also returns to the line.
+J shows each car's free-drive PB, clean standing and flying bests, last
+valid timed lap and total valid timed laps. L returns to free drive. A full
+free-drive lap can set a free PB but never replaces a Time Attack record.
+
+SAVED SETTINGS AND RECORDS
+
+The game saves your preferences automatically. These include your car,
+driving mode, camera, display, assists, gearbox, steering, wheel, thumb panel,
+telemetry and feedback preferences. In-game changes carry over to your next
+drive. Launch shortcuts can override a preference for that drive. The rain
+shortcut starts in free drive. A new session starts with neutral inputs.
+
+Settings and records are local to this Windows account and shared across
+Strada builds. The folder is
+%APPDATA%\Godot\app_userdata\Strada - Passo del Vento
+driver-v1.json holds settings. times-v1-SP41 contains each car's lap file.
+The previous save is kept as a .bak file.
+
+MX MASTER 4
+
+Open Mouse test.cmd for a parked check. Try the buttons and wheels.
+Press F6 for a test pulse. With F5 set to Driving, press Shift + F6 once
+per preview and wait for each pattern to finish. Enter clears the stored
+pedal and steering, then starts the drive. On the road, Shift + F6 shows
+or hides front tyre load, grip and simulated acceleration in g.
+
+1   One knock           Coast
+2   Two spaced taps     The car starts pulling
+3   Soft tap            Steering load building in a turn
+4   Three quick taps    Front tyres approaching their grip limit
+5   Two pairs           Rear tyres sliding
+6   Fast flutter        Hard braking or ABS
+
+Acceleration follows the car, so holding the same throttle does not cause
+constant vibration. Grip warnings take priority over the coast knock and
+acceleration taps. The continuous scrub sound rises as the front tyres load.
+Contact can interrupt any cue. F5 can keep only coast or silence all cues.
+An idle Bluetooth mouse can delay the first tap. The following taps are
+spaced from its reply if that happens. The game leaves intensity alone.
+
+The default MX setting is free-spin. Shift + F7 selects fixed light clicks.
+The pedal never changes physical wheel resistance. At neutral, let the
+wheel stop for 180 ms before switching pedals. Reverse direction or use
+Shift for immediate adjustment. F4 toggles this software catch. F7 releases
+wheel control or takes it back. Middle click still coasts.
+
+While playing or parked, press Shift + F10 once to link the thumb panel.
+Check for Linked or TC On in the parked test. One press
+toggles the same traction setting as T. Holding does not repeat it. The
+dial shows TC ON or TC OFF when linked. CUT shows actual drive reduction
+from either traction control or stability assist under throttle. Press
+Shift + F10 again to unlink. The game never changes click pressure.
+If another app already owns the panel, use T or map the panel to T in
+your Strada profile in Options+. Keep the thumb wheel on horizontal scroll.
+F8 and F9 stand in for Back and Forward. F10 alone is another coast key.
+
+Pause, focus loss and normal exit release the panel and restore the wheel.
+After a disconnection or forced exit, reconnect the mouse and check the
+wheel and button settings in Options+ if needed. F1 shows device status.
+
+Rain falls on the far side of the summit from 1.22 to 2.28 km. The first
+damp tarmac starts at 1.11 km. Water remains on the road until 2.46 km.
+Wipers, lights and weather adapt automatically. To start in the shower use
+the included Rain.cmd launcher. R clears damage, debris, tracks and rail bends.
+A hard impact can bend the steering, reduce grip and leave the car pulling
+to one side. Home repairs the car and restarts from the original dry line.
+
+At 1080p the world renders at 115% on each axis before downsampling.
+For a lighter 1080p load, launch Strada.exe -- --scale=1.0.
+Use --taa for a softer temporal anti-aliasing option. For the ungraded view
+with no shutter or tracking focus, launch Strada.exe -- --clean.
+
+The steering bar follows the front steering angle. When you hold A or D
+the mouse angle is saved and shown as a white tick. Release the key to
+return to that angle, even after pausing. Right click to clear it. Keyboard
+alone still centres on release. A red marker indicates loss of grip. When
+the front slides, ease off the throttle and unwind some steering.
+F3 controls the driver's head movement and the extra change in field of
+view at speed. F2 controls the shutter effect at the edges of the image.
+The white boards count down the metres before major bends. Brake before
+turning at the end of the long straight. Preferences save automatically.
+
+This is an independent simulation of a fictional closed route. The road, cars and
+cockpits are approximations. Credits and asset limitations are in Licenses/ASSETS.md.
+
+
+GHOST RACING
+G toggles the ghost and its live split. Recording stays on when hidden.
+Each car has separate ghosts for free drive, standing starts and flying laps.
+L starts Time Attack. Home returns to the grid. J opens records.
+Negative green is faster. The second split measures only the last 100 metres.
+The ghost fades as you overlap. It has no collisions or effect on grip.
+A PB saved before ghost support keeps its time. Until you tie or beat it,
+RECORDED LAP identifies your fastest available replay for that class.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strada · @title@</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd365;--mint:#8ce5c0;--red:#fd865e;--sky:#83c3fe;--line:#33404a;--light:#aebac3}
+body{background:#0d1218;color:#f9f7f0;margin:auto;font:16px "Segoe UI",sans-serif;max-width:1340px;padding:28px 5% 36px}
+header,section,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--gold);font:15px Bahnschrift;letter-spacing:2px}
+a{color:inherit}header a{text-decoration:none;color:var(--light);letter-spacing:0}
+h1,h2,b,strong{font-family:Bahnschrift,sans-serif;font-weight:500}
+h1{font-size:clamp(31px,3.5vw,52px);margin:30px 0 18px}
+h2{font-size:20px;margin:24px 0 8px}
+section{border-block:1px solid var(--line);padding:22px 0}
+small,nav,footer,p{color:var(--light);font-size:14px}small{display:block;margin-top:4px}
+strong{font-size:32px}strong span{font-size:17px;color:var(--light)}
+svg{display:block;width:100%;touch-action:pan-y}
+.legend{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:16px;vertical-align:middle;height:3px;margin-right:7px;background:currentColor}
+article{padding:0 0 18px}
+input{width:96%;margin:10px 0 0 4%;accent-color:var(--gold)}
+output{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 20px;background:#19212b;font:18px Bahnschrift;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:15px 0}
+p{line-height:1.5}b{color:white}
+</style>
+<header><b>STRADA &nbsp; / &nbsp; LINEA</b> <nav><a href="Linea.html">Cockpit gallery</a> <a href="@folder@/frames.csv">Frame data ↗</a></nav></header>
+<h1>@title@</h1>
+<section><div><strong>@fps@ <span>FPS</span></strong><small>Mean across @n@ frames</small></div>
+<div><strong>@slow@ <span>FPS</span></strong><small>Slowest second</small></div>
+<div><strong>@p99@ <span>ms</span></strong><small>99th percentile frame</small></div>
+<div><strong>@lag@</strong><small>Frames above 16.67 ms</small></div>
+<div><strong>@max@ <span>km/h</span></strong><small>Peak speed</small></div></section>
+<article>
+<div class="legend"><h2>Frame time &nbsp; / &nbsp; ms</h2><nav><span style="color:#f0f1eb">Frame mean</span><span style="color:#fd865e">Peak</span><span style="color:#8ce5c0">Viewport GPU</span><span style="color:#ffd365">60 FPS limit</span></nav></div>
+<svg id="frames" viewBox="0 0 1200 205" role="img" aria-label="Mean and peak frame time, GPU time and frame budget"></svg>
+<div class="legend"><h2>Speed &nbsp; / &nbsp; km/h</h2><nav><span style="color:#f0f1eb">Speed</span><span style="color:#83c3fe">Rain</span></nav></div>
+<svg id="drive" viewBox="0 0 1200 205" role="img" aria-label="Speed over time with rain intensity in blue"></svg>
+<input type="range" min="0" value="0" id="cursor" aria-label="Elapsed driving time">
+</article>
+<output id="read"></output>
+<p>Move across either trace or use the arrow keys on the slider. Each point covers a quarter of a second. The orange trace preserves the slowest frame in that window. Blue shading indicates local rain intensity.</p>
+<footer><span>1920 × 1080 &nbsp; / &nbsp; RTX 3070 &nbsp; / &nbsp; Cockpit, automatic test driver, WASAPI audio</span><a href="@folder@/metrics.json">Measurement summary</a></footer>
+<script>
+const data=@data@,slider=document.querySelector("#cursor");
+const n=data.length,end=data[n-1][0],width=1127,x=t=>54+width*t/end;
+slider.max=n-1;
+function plot(id,top,series){
+ const el=document.getElementById(id),y=v=>169-v*158/top;
+ let s="";
+ for(let j=0;j<=4;j++){
+   const val=j*top/4;
+   s+='<path d="M54 '+y(val)+'h1127" stroke="#293640"/><text x="44" y="'+(y(val)+5)+'" fill="#aebac3" font-size="15" text-anchor="end">'+val+'</text>';
+ }
+ for(let j=0;j<=7;j++){
+   const t=Math.floor(j*end/7);
+   s+='<text x="'+x(t)+'" y="195" text-anchor="middle" fill="#aebac3" font-size="14">'+t+'s</text>';
+ }
+ if(id==="drive"){
+  const rain=data.map(r=>x(r[0])+","+y(r[5]*top)).join(" ");
+  s+='<polygon points="54,169 '+rain+' 1181,169" fill="#558dde" opacity=".23"/>';
+ }else s+='<path d="M54 '+y(1000/60)+'h1127" stroke="#ffd365" stroke-width="1.6" stroke-dasharray="7 5"/>';
+ for(let [k,color,size] of series){
+   s+='<polyline points="'+data.map(r=>x(r[0])+","+y(r[k])).join(" ")+'" fill="none" stroke-linejoin="round" stroke-width="'+size+'" stroke="'+color+'"/>';
+ }
+ el.innerHTML=s+'<path class="line" stroke="#ffd365" stroke-width="1.6"/>';
+ el.addEventListener("pointermove",e=>{
+   const rect=el.getBoundingClientRect();
+   slider.value=Math.round(((e.clientX-rect.x)/rect.width*1200-54)/width*(n-1));read();
+ });
+}
+function read(){
+ const r=data[Number(slider.value)];
+ document.querySelectorAll(".line").forEach(line=>line.setAttribute("d","M"+x(r[0])+" 9v162"));
+ const f=(i,j=0)=>r[i].toFixed(j);
+ document.querySelector("#read").innerHTML=[f(0,1)+" s",f(1)+" m",f(2)+" km/h","Throttle "+Math.round(100*r[3])+"%","Brake "+Math.round(100*r[4])+"%","CPU "+f(8,2)+" ms","GPU "+f(7,2)+" ms","Peak "+f(10,2)+" ms"].map(v=>"<span>"+v+"</span>").join("");
+}
+plot("frames",Math.max(20,Math.ceil(Math.max(...data.map(r=>r[10]))/4)*4),[[10,"#fd865e",1.8],[6,"#f0f1eb",2.1],[7,"#8ce5c0",1.8]]);
+plot("drive",Math.max(200,Math.ceil(Math.max(...data.map(r=>r[2]))/20)*20),[[2,"#f0f1eb",2.6]]);
+slider.value=Math.floor(n*.44);slider.oninput=read;read();
+</script></html>

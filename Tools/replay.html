@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strada · Recorded drive</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1113;--panel:#181c1e;--accent:#f7c343;--mid:#a4afb5;--gas:#77dfb9;--stop:#ff866b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f1f4f4;font:15px/1.5 "Segoe UI",sans-serif}
+main{width:min(95%,1410px);margin:auto;padding:22px 0}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:8px 26px;flex-wrap:wrap}
+h1{font-size:23px;font-weight:500;margin:0;letter-spacing:-.4px}
+strong{letter-spacing:2.1px;color:var(--accent);font-size:17px}
+a{color:#d9e1e4;text-underline-offset:4px}
+header span,small,footer{color:var(--mid);font-size:14px}
+section{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;margin-top:18px}
+video{display:block;width:100%;height:auto;background:#080909;aspect-ratio:16/9;align-self:center}
+aside{background:var(--panel);padding:17px 22px;display:flex;flex-direction:column;justify-content:space-evenly;gap:9px}
+output, .time, .counter{font-variant-numeric:tabular-nums}
+#title{font-size:21px;font-weight:500;margin:0}
+.values{display:grid;gap:9px}
+.value{display:flex;align-items:baseline;justify-content:space-between;color:var(--mid)}
+output{font-weight:600;font-size:17px;color:white}
+.rule{border-bottom:1px solid #313638;padding-bottom:10px}
+.line{background:#343b3e;height:4px}
+.line i{display:block;height:100%;background:var(--gas)}
+#brk{background:var(--stop)}
+#rain{background:#70b9e1}
+nav{display:flex;gap:3px 18px;flex-wrap:wrap;margin-top:13px}
+button{font:inherit;font-weight:500;cursor:pointer;color:#c7cdd1;padding:8px 0;background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap}
+button[aria-current=true]{border-color:var(--accent);color:var(--accent)}
+button:hover{color:white}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+figure{margin:18px 0 12px}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;color:var(--mid);font-size:14px}
+figcaption b{font-weight:500;color:var(--accent)}
+figcaption em{font-style:normal;color:#83c4f1}
+.trace{position:relative;margin:6px 0;background:#15191b}
+canvas{display:block;width:100%;height:96px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;background:transparent;cursor:crosshair;border:0}
+input::-webkit-slider-thumb{appearance:none;width:1px;height:96px;background:transparent}
+input::-moz-range-thumb{width:1px;height:96px;background:transparent;border:0}
+footer{margin-top:14px;border-top:1px solid #303639;padding-top:12px}
+p{margin:0;max-width:860px}
+@media(max-width:940px){section{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}.values{flex:1;min-width:155px}.rule{border:none;padding:0}}
+@media(max-width:590px){main{padding:11px 0}section{margin-top:10px;gap:5px}aside{padding:8px 12px;gap:7px}aside .values{gap:3px;min-width:130px}aside div:first-child.rule{width:100%;display:flex;justify-content:space-between;align-items:center}h1,#title{font-size:17px}nav{gap:0 14px}button,.value,small{font-size:13px}output{font-size:15px}}
+</style>
+<main>
+<header><h1><strong>STRADA</strong> &nbsp; Passo del Vento</h1><span>Recorded drive &nbsp; / &nbsp; 1080p · 60 Hz</span></header>
+<section>
+<video controls preload="auto" src="Strada.mp4" playsinline poster="Gallery/view1.png"></video>
+<aside>
+<div class="rule"><h2 id="title"></h2><small id="time" class="time"></small></div>
+<div class="values rule">
+<div class="value">Speed <output id="speed"></output></div>
+<div class="value">Engine <output id="rpm"></output></div>
+<div class="value">Gear <output id="gear"></output></div>
+<div class="value">Steering <output id="steer"></output></div>
+</div>
+<div class="values rule">
+<div><div class="value">Throttle <output id="throttle"></output></div><div class="line"><i id="gas"></i></div></div>
+<div><div class="value">Brake <output id="brake"></output></div><div class="line"><i id="brk"></i></div></div>
+<div><div class="value">Rain <output id="water"></output></div><div class="line"><i id="rain"></i></div></div>
+</div>
+<div class="values">
+<div class="value">Grip scale <output id="grip"></output></div>
+<div class="value">Impacts <output id="impacts"></output></div>
+</div>
+</aside>
+</section>
+<nav aria-label="Chapters"></nav>
+<figure><figcaption><span><b>Speed · 0–220 km/h</b> &nbsp; <em>Rain · 0–100%</em></span><span>Drag to seek or use arrow keys to step by frame</span></figcaption>
+<div class="trace"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="3839" step="1" value="0" aria-label="Video frame"></div></figure>
+<footer><p>Scripted driving recorded in the Windows player. Each take has its own starting conditions. Steering shows the simulated road wheel angle. Grip is the road multiplier at the car centre. The impact count resets with each take.</p><span><a href="Compare.html">Compare builds</a> &nbsp; · &nbsp; <a href="Strada.mp4">Video only</a></span></footer>
+</main>
+<script>
+const data=__DATA__, chapters=__CHAPTERS__
+const get=id=>document.getElementById(id),video=document.querySelector('video'),canvas=document.querySelector('canvas'),seek=document.querySelector('input')
+const ctx=canvas.getContext('2d'),trace=document.createElement('canvas')
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+const buttons=chapters.map(([frame,name])=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>go(frame)
+ document.querySelector('nav').appendChild(b)
+ return b
+})
+function draw(){
+ const ratio=window.devicePixelRatio||1
+ const w=canvas.width=trace.width=Math.round(canvas.clientWidth*ratio)
+ const h=canvas.height=trace.height=Math.round(canvas.clientHeight*ratio)
+ const g=trace.getContext('2d')
+ g.lineWidth=ratio
+ for(const [i] of chapters){g.fillStyle='#333c40';g.fillRect(i/3840*w,0,ratio,h)}
+ for(const [field,color,ceiling] of [[6,'#83c4f1',1],[0,'#f7c343',220]]){
+   g.strokeStyle=color;g.beginPath()
+   data.forEach((v,i)=>{
+     const cut= i===0||i===480||i===1260||i===1620||i===3060||i===3600
+     g[cut?'moveTo':'lineTo'](i/3839*w,(1-v[field]/ceiling)*(h-14*ratio)+7*ratio)
+   })
+   g.lineWidth=1.7*ratio;g.stroke()
+ }
+ show(Math.floor(video.currentTime*60))
+}
+function show(i){
+ i=Math.max(0,Math.min(i,3839))
+ const [v,r,g,t,b,m,w,s,k]=data[i]
+ const section=chapters.findLastIndex(([start])=>start<=i)
+ const set=(id,value)=>{if(get(id).textContent!==value)get(id).textContent=value}
+ set('title',chapters[section][1])
+ set('time',clock(i/60)+' / 1:04   ·   '+(i+1)+' / 3840')
+ set('speed',v.toFixed(1)+' km/h');set('rpm',Math.round(r)+' rpm');set('gear',g===0?'R':String(g))
+ set('steer',(Math.abs(s)<.00087266?0:s*180/Math.PI).toFixed(1)+'°')
+ set('grip',m.toFixed(2)+'×');set('impacts',String(k))
+ for(const [label,line,val] of [['throttle','gas',t],['brake','brk',b],['water','rain',w]]){
+   set(label,Math.round(val*100)+'%');get(line).style.width=(100*val)+'%'
+ }
+ seek.value=i
+ buttons.forEach((btn,k)=>btn.setAttribute('aria-current',k===section?'true':'false'))
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(trace,0,0)
+ ctx.fillStyle='#f7faff';ctx.fillRect(i/3839*(canvas.width-2),0,2,canvas.height)
+}
+function go(i){video.currentTime=(i+.01)/60;show(i)}
+seek.addEventListener('input',()=>{video.pause();go(Number(seek.value))})
+video.addEventListener('seeked',()=>show(Math.floor(video.currentTime*60)))
+if(video.requestVideoFrameCallback){
+ function onFrame(now,meta){show(Math.round(meta.mediaTime*60));video.requestVideoFrameCallback(onFrame)}
+ video.requestVideoFrameCallback(onFrame)
+}else video.addEventListener('timeupdate',()=>show(Math.floor(video.currentTime*60)))
+window.addEventListener('resize',draw)
+draw()
+</script>
+</html>

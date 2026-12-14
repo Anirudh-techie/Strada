@@ -23,6 +23,7 @@ Reports/*.tmp
 /Vetta/
 /Reports/
 /Strada-*.zip
+/Strada.html
 /Web/node_modules/
 /Web/dist/
 /Game/Art/*.bin

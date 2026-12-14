@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strada Alta · Light and material study</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f2e9;--muted:#afaead;--c:#ffc35a;--line:#303438;--split:39%}
+*{box-sizing:border-box}
+body{margin:0;background:#101315;color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.28em}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none}
+button:focus-visible,a:focus-visible,select:focus-visible,#screen:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:#0e1012}
+nav,main{margin:auto;width:min(calc(100vw - 68px),max(895px,calc((100svh - 228px)*1.7778)),1720px)}
+nav,.bar,.toolbar,figcaption,.tools,.choice,.brand,.pages,.stats h2{display:flex;align-items:center}
+nav,.bar,.toolbar,figcaption,.stats h2{justify-content:space-between}
+nav{height:58px;font-size:13px}
+.brand{font-weight:800;font-style:italic;letter-spacing:.12em;font-size:18px}
+.brand i{display:inline-block;transform:skew(-25deg);width:5px;height:16px;background:var(--c);box-shadow:7px 0 var(--c),14px 0 var(--c);margin:0 25px 0 3px}
+.brand span{margin-left:14px;padding-left:15px;border-left:1px solid #414443;color:var(--c);font-weight:400;letter-spacing:.18em;font-style:normal;font-size:12px}
+nav a,.tools a{text-decoration:none;color:#d0cfc9}nav a:hover,.tools a:hover,button:hover,.stats a:hover{color:var(--c)}
+.pages,.choice{gap:26px}
+.bar{padding:17px 0 12px;gap:18px}
+select{font-size:clamp(20px,1.68vw,26px);line-height:1.45;border:0;font-weight:600;background:#101315;letter-spacing:-.035em;padding:0 7px 0 0;margin:0 0 0 -4px}
+.choice{gap:3px}
+.choice button{padding:6px 12px;border-radius:5px;font-size:14px;font-weight:550;color:var(--muted)}
+.choice button[aria-pressed=true]{background:#33383b;color:var(--ink)}
+.choice button:hover{color:var(--c)}
+figure{margin:0}
+#screen{width:100%;position:relative;aspect-ratio:16/9;background:#202326;cursor:ew-resize;touch-action:pan-y;user-select:none;outline-offset:4px}
+#screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rule{background:#fffc;position:absolute;width:2px;left:var(--split);top:0;bottom:0;margin-left:-1px;box-shadow:0 0 8px #0006}
+#rule b{display:grid;place-items:center;position:absolute;left:1px;top:50%;width:40px;height:40px;border:1px solid #fffd;border-radius:50%;transform:translate(-50%,-50%);background:#16191cc9;box-shadow:0 1px 6px #0005}
+#screen[data-edge=true] #rule{display:none}
+.tag{display:block;position:absolute;top:15px;background:#101315c9;border:1px solid #ffffff36;border-radius:4px;padding:5px 11px;font:600 11px/1.45 "Segoe UI",sans-serif;letter-spacing:.11em}
+#tagOld{left:15px}#tagNew{right:15px;color:var(--c)}
+figcaption{font-size:13px;color:var(--muted);padding:12px 0 19px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.tools{gap:14px;font-size:13px}.tools button{color:#dad8d0;padding:0}
+.tools a{padding-left:14px;border-left:1px solid #424448}
+.mark{letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+.stats{padding:23px 0 54px}
+.stats h2{font-weight:600;font-size:20px;letter-spacing:-.015em;margin:0 0 10px;gap:18px;flex-wrap:wrap}
+.stats h2 a{font-size:14px;color:var(--c);font-weight:500;text-decoration:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:14px;min-width:640px}
+td,th{padding:10px 4px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+th{font-weight:400;font-size:13px;color:var(--muted)}
+td:nth-child(2){font-weight:600;color:var(--c)}
+.stats p{font-size:13px;color:#abadb0;max-width:85ch}
+@media(max-width:880px){
+nav,main{width:calc(100% - 32px)}nav{height:52px}.pages{gap:14px}
+.bar{flex-wrap:wrap;gap:10px}.choice{overflow-x:auto;width:100%;padding-bottom:3px}.choice button{white-space:nowrap;font-size:13px;padding:6px 9px}
+.tag{top:8px;padding:3px 6px;font-size:9px}#tagOld{left:8px}#tagNew{right:8px}
+#rule b{width:30px;height:30px}figcaption{font-size:12px}.stats{padding-top:15px}.brand{font-size:15px}.brand span{display:none}.tools{gap:9px}
+}
+</style></head>
+<body>
+<header><nav><div class="brand"><i></i>STRADA<span>ALTA</span></div>
+<div class="pages"><a href="Alta.mp4">Film ↗</a><a href="#tests">Performance</a><a href="AltaFull.html">Lap trace ↗</a></div></nav></header>
+<main>
+<div class="bar">
+<select id="car" aria-label="Car">
+<option value="rs">Porsche 911 GT3 RS</option>
+<option value="r35">Nissan GT-R R35</option>
+<option value="c7">Corvette Stingray C7</option>
+<option value="nsx">Honda NSX NA1</option>
+<option value="c110">Skyline GT-R C110</option>
+</select>
+<div class="choice" id="modes">
+<button data-id="16">Rear</button><button data-id="20">Front</button><button data-id="30">Forest</button><button data-id="29">Side</button><button data-id="11">Cockpit</button><button data-id="12">Rain</button>
+</div>
+</div>
+<figure>
+<div id="screen" tabindex="0" role="slider" aria-label="Share of image from Linea" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39">
+<img id="after" alt="Alta render"><img id="before" alt="Earlier Linea render">
+<span id="tagOld" class="tag">LINEA</span><span id="tagNew" class="tag">ALTA</span>
+<div id="rule"><b><svg viewBox="0 0 24 24" width="22" height="22" stroke="#fff" stroke-width="1.85" fill="none"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg></b></div>
+</div>
+<figcaption>
+<span>Drag the divider or use ← and → to compare. Double-click to centre.</span>
+<div class="tools"><button id="old">Linea</button><button id="centre">Split</button><button id="fresh">Alta</button><a id="original" href="#" target="_blank" rel="noopener">Open Alta at 1080p ↗</a></div>
+</figcaption></figure>
+<section id="tests" class="stats">
+<div class="mark">RTX 3070 &nbsp; / &nbsp; 1920 × 1080 &nbsp; / &nbsp; Vulkan</div>
+<h2>Measured drives<a href="AltaGallery/view8.png">See the forest in chase view ↗</a></h2>
+<div class="scroll"><table>
+<thead><tr><th>Car and camera</th><th>Mean FPS</th><th>Slowest second</th><th>99th percentile</th><th>Over 16.67 ms</th></tr></thead>
+<tbody>@runs@</tbody></table></div>
+<p>Each row links to the frame log. The slowest second is the lowest number of frames in any one-second window. The 99th percentile is the time within which 99% of frames finished.</p>
+<p>The <a href="Alta.mp4">35-second film</a> runs on a fixed simulation clock. It shows the Porsche in low sun, the Corvette through the forest and the GT-R in rain. The measurements above use real frame intervals.</p>
+<p>The comparison and film show the graphics build before final dashboard, timing and weather adjustments. Wind and rain can differ between takes. The timed drives use the final export with capture disabled. See the <a href="Alta.md">test notes</a> for details.</p>
+</section></main>
+<script>
+const el=id=>document.getElementById(id), input=el("screen"), car=el("car"), modes=[...document.querySelectorAll("[data-id]")];
+let id="16", split=39;
+function move(x){
+    split=Math.max(0,Math.min(100,x));
+    input.style.setProperty("--split",split+"%");
+    input.setAttribute("aria-valuenow",Math.round(split));
+    input.setAttribute("aria-valuetext",Math.round(split)+" percent Linea");
+    input.dataset.edge=split===0||split===100;
+    el("tagOld").style.display=split<14?"none":"block";
+    el("tagNew").style.display=split>86?"none":"block";
+}
+function render(){
+    const file="/view"+id+".png";
+    const now=(car.value==="rs"?"AltaGallery":"AltaView_"+car.value)+file;
+    el("after").src=now;
+    el("before").src="AltaBefore_"+car.value+file;
+    el("original").href=now;
+    for(const b of modes)b.setAttribute("aria-pressed",b.dataset.id===id);
+    const subject=car.selectedOptions[0].text+" · "+modes.find(b=>b.dataset.id===id).textContent;
+    el("after").alt=subject+" in Alta";
+    el("before").alt=subject+" in Linea";
+}
+function drag(e){
+    const rect=input.getBoundingClientRect();
+    move((e.clientX-rect.left)/rect.width*100);
+}
+input.onpointerdown=e=>{input.setPointerCapture(e.pointerId);drag(e)};
+input.onpointermove=e=>{if(input.hasPointerCapture(e.pointerId))drag(e)};
+input.ondblclick=()=>move(50);
+input.onkeydown=e=>{
+    const command={ArrowLeft:split-3,ArrowRight:split+3,ArrowDown:split-10,ArrowUp:split+10,Home:0,End:100};
+    if(Object.hasOwn(command,e.key)){e.preventDefault();move(command[e.key])}
+};
+el("fresh").onclick=()=>move(0);
+el("old").onclick=()=>move(100);
+el("centre").onclick=()=>move(50);
+for(const b of modes)b.onclick=()=>{id=b.dataset.id;render()};
+car.onchange=render;
+render();move(split);
+</script></body></html>
