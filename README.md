@@ -4,8 +4,8 @@
 
 | Package | How to play |
 | --- | --- |
-| Strada-Alta-MX-Win64.zip | Extract the folder and run Strada.exe. Windows is the tested full desktop build. |
-| Strada-macOS-universal.zip | Extract the .app with Archive Utility. Intel and Apple silicon cross-build with an ad hoc signature. Unnotarized and untested on macOS. |
+| Desktop download · Windows | Extract the entire folder and run **Get Windows.cmd**. Extract the resulting ZIP and run Strada.exe. |
+| Desktop download · Mac | Extract the entire folder and run **Get Mac.command**. Open the resulting ZIP with Archive Utility. Universal ad hoc signed cross-build. Unnotarized and untested on macOS. |
 | Strada-Web.zip | Extract the archive and open Strada.html in Chrome. All content runs locally in one file. No server required. |
 | Strada-Media.zip | Source assets for rebuilding only. The playable builds contain their own content. |
 

@@ -7,7 +7,7 @@ Keep this repository and its releases private for noncommercial use. Check [asse
 Use PowerShell, GitHub CLI authenticated to the private repository, Python 3.11 or newer on PATH, Visual Studio 2022 Community with x64 C++ tools at its default path, and a .NET SDK able to build net8.0.
 
 ```powershell
-gh repo clone Anirudh-techie/Strada
+gh repo clone Anirudh-techie/Strada -- --single-branch --branch master
 Set-Location Strada
 python Tools/media.py
 .\Build.ps1
@@ -17,6 +17,16 @@ python Tools/media.py
 ```
 
 The Python scripts use isolated scores. The Godot 4.6.3 .NET editor, templates and Windows input headers download into .cache with pinned hashes. The first texture import for both platforms can take several minutes. Use the whole Alta folder, including StradaPhysics.dll, the .pck and the managed runtime.
+
+## Desktop binary download
+
+The private `codex/desktop-v1` branch contains both precompiled desktop builds. Use the desktop ZIP link in the release, extract the entire folder, then run **Get Mac.command** or **Get Windows.cmd**. The helper verifies the SHA-256 and outputs the standard ZIP for that OS. Extract that ZIP to play. The files in Data are shared between builds and needed only for the assembly step. If a browser download fails, a single-branch Git clone is also supported.
+
+```powershell
+gh repo clone Anirudh-techie/Strada Strada-Desktop -- --single-branch --branch codex/desktop-v1
+```
+
+To regenerate the delivery layout from both compiled packages, run `python Tools/desktop_delivery.py`. The script splits each ZIP at matching Godot pack boundaries under `.cache/desktop-v1`. ZIP compression changes, but the script verifies every extracted file and permission bit against the originals. The desktop helpers assemble the ZIPs entirely offline.
 
 ## Additional targets
 
