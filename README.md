@@ -1,12 +1,12 @@
 # Strada / Passo del Vento · Alta
 
-[Latest release](https://github.com/Anirudh-techie/Strada/releases/tag/v1.1.0) · [Source and port builds](PORTS.md) · [Asset register](Licenses/ASSETS.md)
+[Latest release](https://github.com/Anirudh-techie/Strada/releases/latest) · [Source and port builds](PORTS.md) · [Asset register](Licenses/ASSETS.md)
 
 | Package | How to play |
 | --- | --- |
-| [Windows and Mac download](https://github.com/Anirudh-techie/Strada/archive/1dab9334c5394ec976f32cea381213dbb2b09013.zip) · Windows | Extract the entire folder and run **Get Windows.cmd**. Extract the resulting ZIP and run Strada.exe. |
-| [Windows and Mac download](https://github.com/Anirudh-techie/Strada/archive/1dab9334c5394ec976f32cea381213dbb2b09013.zip) · Mac | Extract the entire folder and run **Get Mac.command**. Open the resulting ZIP with Archive Utility. Universal ad hoc signed cross-build. Unnotarized and untested on macOS. |
-| [Strada-Web.zip](https://github.com/Anirudh-techie/Strada/releases/download/v1.1.0/Strada-Web.zip) | Extract the archive and open Strada.html in Chrome. All content runs locally in one file. No server required. |
+| [Windows and Mac download](https://github.com/Anirudh-techie/Strada/archive/ac93dfdd03fb2908d24d611fed957269f40476dd.zip) · Windows | Extract the entire folder and run **Get Windows.cmd**. Extract the resulting ZIP and run Strada.exe. |
+| [Windows and Mac download](https://github.com/Anirudh-techie/Strada/archive/ac93dfdd03fb2908d24d611fed957269f40476dd.zip) · Mac | Extract the entire folder and run **Get Mac.command**. Open the resulting ZIP with Archive Utility. Universal ad hoc signed cross-build. Unnotarized and untested on macOS. |
+| [Strada-Web.zip](https://github.com/Anirudh-techie/Strada/releases/download/v1.1.1/Strada-Web.zip) | Extract the archive and open Strada.html in Chrome. All content runs locally in one file. No server required. |
 | [Strada-Media.zip](https://github.com/Anirudh-techie/Strada/releases/download/v1.0.0/Strada-Media.zip) | Source assets for rebuilding only. The playable builds contain their own content. |
 
 ## Race your ghost
@@ -17,7 +17,7 @@ The translucent car follows your previous run by elapsed time. In the cockpit, c
 
 A pre-update personal best retains its original time and splits. Older saves contain no poses. Until you match or beat that time, the fastest complete recorded run is marked **Recorded lap**. Desktop paths are sampled at 25 Hz from the 400 Hz simulation and stored alongside each record, with a 30 minute capture limit. Keep the whole per-car JSON file when backing up your PB. No personal data is shipped.
 
-The [browser edition](https://github.com/Anirudh-techie/Strada/releases/download/v1.1.0/Strada-Web.zip) uses the native solver compiled to WebAssembly, the SP 41 road, five detailed exterior models and a smaller audio mix. The WebGL 2 renderer targets 1080p with hardware acceleration. Local reflections, shaded forest canopies, roadside signs, tyre spray and a wet road with visible grip variations are included. Browser driving uses two chase cameras and automatic gears. It supports **standing starts** only. **R** retries and **G** toggles the ghost. Its times are stored separately in the browser. Keep the same browser profile and file location. There is no cloud sync.
+The [browser edition](https://github.com/Anirudh-techie/Strada/releases/download/v1.1.1/Strada-Web.zip) uses the native solver compiled to WebAssembly, the SP 41 road, five detailed exterior models and a smaller audio mix. The WebGL 2 renderer targets 1080p with hardware acceleration. Local reflections, shaded forest canopies, roadside signs, tyre spray and a wet road with visible grip variations are included. Browser driving uses two chase cameras and automatic gears. It supports **standing starts** only. **R** retries and **G** toggles the ghost. Its times are stored separately in the browser. Keep the same browser profile and file location. There is no cloud sync.
 
 ## Circuit
 
