@@ -1,0 +1,5 @@
+*.part binary
+*.list text eol=lf
+*.sha256 text eol=lf
+*.command text eol=lf
+*.cmd text eol=crlf
