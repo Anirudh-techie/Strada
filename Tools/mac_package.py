@@ -84,7 +84,7 @@ with tempfile.TemporaryDirectory(dir=mac) as tmp:
     shutil.copy2(root/'CONTROLS.txt',folder)
     (folder/'MAC-README.txt').write_text("""Strada | Passo del Vento
 Universal macOS cross-build. Requires macOS 12+ and a GPU capable of Godot Forward+.
-This private build has an ad hoc signature only. It has not been notarized or tested on a Mac.
+This build has an ad hoc signature only. It has not been notarized or tested on a Mac.
 Extract using Archive Utility. Keep the complete .app together. Standard mouse and
 keyboard only. Windows MX hardware feedback and the .cmd shortcuts are unavailable.
 L starts Time Attack. G toggles the ghost. Home (Fn + Left) returns to the grid.

@@ -1,10 +1,10 @@
 # Building Strada
 
-Keep this repository and its releases private for noncommercial use. Check [asset licenses](Licenses/ASSETS.md) before any further distribution. The large media archive is pinned by [SHA-256](Tools/media.sha256). It contains only the art and audio inputs. Shader code, import recipes, authoring scenes and reduced exterior meshes live in Git.
+Strada is a noncommercial driving project. Check [asset licenses](Licenses/ASSETS.md) before any further distribution. The large media archive is pinned by [SHA-256](Tools/media.sha256). It contains only the art and audio inputs. Shader code, import recipes, authoring scenes and reduced exterior meshes live in Git.
 
 ## Clean checkout on Windows
 
-Use PowerShell, GitHub CLI authenticated to the private repository, Python 3.11 or newer on PATH, Visual Studio 2022 Community with x64 C++ tools at its default path, and a .NET SDK able to build net8.0.
+Use PowerShell, GitHub CLI signed in for the commands below, Python 3.11 or newer on PATH, Visual Studio 2022 Community with x64 C++ tools at its default path, and a .NET SDK able to build net8.0.
 
 ```powershell
 gh repo clone Anirudh-techie/Strada -- --single-branch --branch master
@@ -20,7 +20,7 @@ The Python scripts use isolated scores. The Godot 4.6.3 .NET editor, templates a
 
 ## Desktop binary download
 
-The private `codex/desktop-v1` branch contains both precompiled desktop builds. Use the desktop ZIP link in the release, extract the entire folder, then run **Get Mac.command** or **Get Windows.cmd**. The helper verifies the SHA-256 and outputs the standard ZIP for that OS. Extract that ZIP to play. The files in Data are shared between builds and needed only for the assembly step. If a browser download fails, a single-branch Git clone is also supported.
+The `codex/desktop-v1` branch contains both precompiled desktop builds. Use the desktop ZIP link in the release, extract the entire folder, then run **Get Mac.command** or **Get Windows.cmd**. The helper verifies the SHA-256 and outputs the standard ZIP for that OS. Extract that ZIP to play. The files in Data are shared between builds and needed only for the assembly step. If a browser download fails, a single-branch Git clone is also supported.
 
 ```powershell
 gh repo clone Anirudh-techie/Strada Strada-Desktop -- --single-branch --branch codex/desktop-v1

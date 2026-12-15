@@ -7,4 +7,4 @@ Download this branch as a ZIP and extract the entire folder before using the hel
 
 Both helpers work offline, join the compiled files and check their SHA-256. Leave Data and the list files in place until verification finishes. No compiler, game engine or external asset download is needed.
 
-Press **L** for Time Attack, **Home** for a new start, **G** for the ghost and **J** for the records board. The web edition and project source are on the [private release](https://github.com/Anirudh-techie/Strada/releases/tag/v1.0.0). Keep the project private and noncommercial.
+Press **L** for Time Attack, **Home** for a new start, **G** for the ghost and **J** for the records board. The web edition and project source are on the [latest release](https://github.com/Anirudh-techie/Strada/releases/latest). This is a noncommercial project. Retain the included credits and licenses.

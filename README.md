@@ -1,13 +1,13 @@
 # Strada / Passo del Vento · Alta
 
-[Download from the private release](https://github.com/Anirudh-techie/Strada/releases/tag/v1.1.0) · [Source and port builds](PORTS.md) · [Asset register](Licenses/ASSETS.md)
+[Latest release](https://github.com/Anirudh-techie/Strada/releases/tag/v1.1.0) · [Source and port builds](PORTS.md) · [Asset register](Licenses/ASSETS.md)
 
 | Package | How to play |
 | --- | --- |
-| Desktop download · Windows | Extract the entire folder and run **Get Windows.cmd**. Extract the resulting ZIP and run Strada.exe. |
-| Desktop download · Mac | Extract the entire folder and run **Get Mac.command**. Open the resulting ZIP with Archive Utility. Universal ad hoc signed cross-build. Unnotarized and untested on macOS. |
-| Strada-Web.zip | Extract the archive and open Strada.html in Chrome. All content runs locally in one file. No server required. |
-| Strada-Media.zip | Source assets for rebuilding only. The playable builds contain their own content. |
+| [Windows and Mac download](https://github.com/Anirudh-techie/Strada/archive/1dab9334c5394ec976f32cea381213dbb2b09013.zip) · Windows | Extract the entire folder and run **Get Windows.cmd**. Extract the resulting ZIP and run Strada.exe. |
+| [Windows and Mac download](https://github.com/Anirudh-techie/Strada/archive/1dab9334c5394ec976f32cea381213dbb2b09013.zip) · Mac | Extract the entire folder and run **Get Mac.command**. Open the resulting ZIP with Archive Utility. Universal ad hoc signed cross-build. Unnotarized and untested on macOS. |
+| [Strada-Web.zip](https://github.com/Anirudh-techie/Strada/releases/download/v1.1.0/Strada-Web.zip) | Extract the archive and open Strada.html in Chrome. All content runs locally in one file. No server required. |
+| [Strada-Media.zip](https://github.com/Anirudh-techie/Strada/releases/download/v1.0.0/Strada-Media.zip) | Source assets for rebuilding only. The playable builds contain their own content. |
 
 ## Race your ghost
 
@@ -119,7 +119,7 @@ The engine stream waits eleven frames for the initial rendering work and then fa
 
 ## Build and tests
 
-A Git checkout needs the matching media archive. Run `python Tools/media.py` with GitHub CLI signed in to this private repository, or put the release's `Strada-Media.zip` in `.cache` before running it. The script checks SHA-256 before extracting. Rebuilding on this machine uses PowerShell, Visual Studio 2022 Community x64 C++ tools, .NET SDK 9.0.102 targeting .NET 8, and the portable Godot toolchain under `.cache`. Run `.\Build.ps1` from the project root after closing Strada. The script will fetch the pinned Godot editor and templates with SHA-256 verification if missing. That bootstrap needs Python 3.11+ and network access. Native physics tests can run separately with `.\Tools\compile.cmd`.
+A Git checkout needs the matching media archive. Run `python Tools/media.py` with GitHub CLI signed in, or put the release's `Strada-Media.zip` in `.cache` before running it. The script checks SHA-256 before extracting. Rebuilding on this machine uses PowerShell, Visual Studio 2022 Community x64 C++ tools, .NET SDK 9.0.102 targeting .NET 8, and the portable Godot toolchain under `.cache`. Run `.\Build.ps1` from the project root after closing Strada. The script will fetch the pinned Godot editor and templates with SHA-256 verification if missing. That bootstrap needs Python 3.11+ and network access. Native physics tests can run separately with `.\Tools\compile.cmd`.
 
 The local source content under Game/Art and Game/Sound is sufficient for the build. Optional authoring tools in Tools use Python 3.13, requests, numpy, scipy, soundfile, Pillow and Blender 5.1.2. Run Tools/pass.py to regenerate the course data. Tools/assets.py fetches original content into .cache. Run `python -m Tools.content` from this folder to pack it, then use Blender in background mode with Tools/bake.py to bake the trees. Tools/scan.py and Tools/sound.py analyse the recording and build the sample bank. The public source URLs and upstream files can change.
 

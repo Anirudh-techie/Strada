@@ -1,4 +1,4 @@
-"""Rehydrate the large imported media from this build's private release."""
+"""Rehydrate the large imported media from this build's GitHub release."""
 import hashlib, pathlib, subprocess, sys, zipfile
 root = pathlib.Path(__file__).resolve().parents[1]
 archive = root / ".cache/Strada-Media.zip"
