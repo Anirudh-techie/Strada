@@ -23,14 +23,21 @@ function driver(){
 for(const [id,code] of codes.entries()){
   r.reset(id)
   assert(!r.pb)
+  const commands=[]
   for(let i=0;i<90000&&!r.finish&&!r.invalid;i++){
-    if(i%4===0)var cmd=driver()
+    if(i%4===0){
+      var cmd=driver()
+      if(!id)commands.push(cmd)
+    }
     r.tick(...cmd)
   }
   console.log(code,r.distance.toFixed(1),r.t.toFixed(3),r.trace.length)
   assert(r.finish&&r.newPB&&!r.invalid)
   const best=memory.get(r.key)
-  if(!id)fs.writeFileSync(new URL("../.cache/web-pb.json",import.meta.url),best)
+  if(!id){
+    fs.writeFileSync(new URL("../.cache/web-pb.json",import.meta.url),best)
+    fs.writeFileSync(new URL("../.cache/web-input.json",import.meta.url),JSON.stringify(commands))
+  }
   r.reset(id)
   assert(r.pb)
   for(let i=0;i<800;i++)r.tick(0,.36)

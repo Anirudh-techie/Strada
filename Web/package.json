@@ -1,11 +1,14 @@
 {
   "private": true,
   "type": "module",
-  "scripts": {"build":"node build.mjs","test":"node tests.mjs"},
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests.mjs"
+  },
   "dependencies": {
     "esbuild": "^0.25.12",
     "playwright-core": "^1.56.1",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "three": "^0.180.0"
   }
 }

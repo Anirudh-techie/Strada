@@ -1,6 +1,6 @@
 # Strada / Passo del Vento · Alta
 
-[Download from the private release](https://github.com/Anirudh-techie/Strada/releases/tag/v1.0.0) · [Source and port builds](PORTS.md) · [Asset register](Licenses/ASSETS.md)
+[Download from the private release](https://github.com/Anirudh-techie/Strada/releases/tag/v1.1.0) · [Source and port builds](PORTS.md) · [Asset register](Licenses/ASSETS.md)
 
 | Package | How to play |
 | --- | --- |
@@ -17,7 +17,7 @@ The translucent car follows your previous run by elapsed time. It fades when you
 
 A pre-update personal best retains its original time and splits. Older saves contain no poses. Until you match or beat that time, the fastest complete recorded run is marked **Recorded lap**. Desktop paths are sampled at 25 Hz from the 400 Hz simulation and stored alongside each record, with a 30 minute capture limit. Keep the whole per-car JSON file when backing up your PB. No personal data is shipped.
 
-The web edition uses the same native solver compiled to WebAssembly, the SP 41 road, the five cars, a lighter WebGL renderer and a smaller audio mix. It supports **standing starts** only. **R** retries and **G** toggles the ghost. Its times are stored separately in the browser. Keep the same browser profile and file location. There is no cloud sync.
+The [browser edition](https://github.com/Anirudh-techie/Strada/releases/download/v1.1.0/Strada-Web.zip) uses the native solver compiled to WebAssembly, the SP 41 road, five detailed exterior models and a smaller audio mix. The WebGL 2 renderer targets 1080p with hardware acceleration. Local reflections, shaded forest canopies, roadside signs, tyre spray and a wet road with visible grip variations are included. Browser driving uses two chase cameras and automatic gears. It supports **standing starts** only. **R** retries and **G** toggles the ghost. Its times are stored separately in the browser. Keep the same browser profile and file location. There is no cloud sync.
 
 ## Circuit
 

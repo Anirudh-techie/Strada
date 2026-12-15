@@ -2,7 +2,7 @@ import {chromium} from "playwright-core"
 import {createServer} from "node:http"
 import fs from "node:fs"
 import path from "node:path"
-import {fileURLToPath} from "node:url"
+import {fileURLToPath,pathToFileURL} from "node:url"
 import assert from "node:assert/strict"
 const folder=fileURLToPath(new URL("./dist/",import.meta.url))
 const server=createServer((req,res)=>{
@@ -15,18 +15,37 @@ const server=createServer((req,res)=>{
 server.listen(0,"127.0.0.1")
 let browser
 try{
-  browser=await chromium.launch({channel:"chrome",headless:true,args:["--enable-unsafe-swiftshader","--autoplay-policy=no-user-gesture-required"]})
-  const page=await browser.newPage({viewport:{width:1280,height:720}})
+  browser=await chromium.launch({channel:"chrome",headless:true,args:["--enable-gpu","--use-angle=d3d11","--ignore-gpu-blocklist","--autoplay-policy=no-user-gesture-required"]})
+  const page=await browser.newPage({viewport:{width:1920,height:1080}})
   const errors=[]
   page.on("pageerror",e=>{console.log("JS ERROR",e);errors.push(e)})
   page.on("console",m=>{if(m.type()==="error")errors.push(m.text());if(["error","warning"].includes(m.type()))console.log(m.text().slice(0,400))})
   const offline=process.argv.includes("--offline")
-  await page.goto(offline?new URL("../Strada.html",import.meta.url).href:"http://127.0.0.1:"+server.address().port)
+  const local=process.argv[process.argv.indexOf("--offline")+1]
+  const html=local?pathToFileURL(path.resolve(local)):new URL("../Strada.html",import.meta.url)
+  await page.goto(offline?html.href:"http://127.0.0.1:"+server.address().port)
   await page.getByText("Accelerate to start").waitFor({timeout:90000})
   console.log("Loaded")
   await page.screenshot({path:".cache/web-grid.png"})
   await page.keyboard.down("w")
   await page.waitForFunction(()=>Number(document.querySelector("#speed").textContent)>22,null,{timeout:90000})
+  const stats=await page.evaluate(async()=>{
+    const gl=document.querySelector("canvas").getContext("webgl2")
+    const ext=gl.getExtension("WEBGL_debug_renderer_info"),start=performance.now()
+    let last=start,frames=[]
+    do{
+      await new Promise(r=>requestAnimationFrame(r))
+      const now=performance.now()
+      if(last>start+250)frames.push(now-last)
+      last=now
+    }while(last-start<4250)
+    frames.sort((a,b)=>a-b)
+    const ms=frames.reduce((a,b)=>a+b)/frames.length
+    return {gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null,
+      size:[gl.drawingBufferWidth,gl.drawingBufferHeight],frames:frames.length,
+      meanMs:ms,p95Ms:frames[Math.floor(.95*frames.length)],maxMs:frames.at(-1),avgFps:1000/ms}
+  })
+  console.log("Driving",stats)
   await page.keyboard.up("w")
   await page.screenshot({path:".cache/web-drive.png"})
   console.log("Speed",await page.locator("#speed").textContent())

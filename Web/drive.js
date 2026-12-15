@@ -1,7 +1,7 @@
 // Coordinate system, dimensions, sensors and tyre contact patch sampling match Dynamics.cs.
 export const codes=["rs","r35","c7","nsx","c110"]
 export const titles=["911 GT3 RS","GT-R R35","Stingray C7","NSX NA1","Skyline GT-R C110"]
-export const paints=[0xffc012,0xd7101e,0x1387ce,0xf4f1e9,0x9ca9ad]
+export const paints=[0xfab109,0xac0713,0x1066b2,0xf2f0ed,0xb1b9be]
 export const dt=1/400
 export const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
 export const smooth=(a,b,x)=>{const s=clamp((x-a)/(b-a));return s*s*(3-2*s)}

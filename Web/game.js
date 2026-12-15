@@ -10,7 +10,7 @@ function split(id,value){
 }
 async function main(){
   const resources={}
-  await Promise.all(["vehicle.wasm","Pass.bin",...codes.map(c=>c+".bin"),"engine.bin","Air.wav","Slip.wav","Crush.wav","Shift.wav","RainRoof.wav"].map(async path=>{
+  await Promise.all(["vehicle.wasm","Pass.bin","Conifers.bin","ground.bin",...codes.flatMap(c=>[c+".bin",c+"-body.bin"]),"engine.bin","Air.wav","Slip.wav","Crush.wav","Shift.wav","RainRoof.wav"].map(async path=>{
     const r=await fetch(window.stradaFiles?.[path]??path)
     if(!r.ok)throw Error(path+" unavailable")
     resources[path.split(".")[0]]=await r.arrayBuffer()

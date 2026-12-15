@@ -14,6 +14,9 @@ function Invoke-PortBuild {
 Invoke-PortBuild $python @('-m','pip','install','ziglang==0.13.0')
 if($Web){
     Invoke-PortBuild $python @('Tools/cross.py','--web')
+    Invoke-PortBuild $python @('-m','pip','install','numpy')
+    Invoke-PortBuild $python @('Tools/bake_shells.py')
+    Invoke-PortBuild $python @('Tools/web_models.py')
     Invoke-PortBuild 'npm.cmd' @('ci','--prefix','Web')
     Invoke-PortBuild 'node' @('Web/build.mjs')
     Invoke-PortBuild 'node' @('Web/tests.mjs')

@@ -9,6 +9,8 @@ public sealed partial class Coupe
     // Bake separate corner groups so the browser can still animate the wheels.
     public void BakeShell(string folder){
         using var output=new BinaryWriter(File.Create(Path.Combine(folder,Fleet.Code+".shell")));
+        // Preserve the original per-corner normals for the higher detail browser body.
+        using var normals=new BinaryWriter(File.Create(Path.Combine(folder,Fleet.Code+".normals")));
         void Visit(Node3D node,Transform3D transform,int corner){
             if(!node.Visible)return;
             transform*=node.Transform;
@@ -26,6 +28,11 @@ public sealed partial class Coupe
                     for(int j=0;j<v.Length;j++)v[j]=transform*v[j];
                     // Godot uses clockwise triangles, WebGL uses counterclockwise.
                     if(transform.Basis.Determinant()>0)for(int j=0;j+2<index.Length;j+=3)(index[j+1],index[j+2])=(index[j+2],index[j+1]);
+                    var n=a[(int)Mesh.ArrayType.Normal].AsVector3Array();
+                    var basis=transform.Basis.Inverse().Transposed();
+                    if(n==null||n.Length!=v.Length)n=new Vector3[v.Length];
+                    for(int j=0;j<n.Length;j++)n[j]=(basis*n[j]).Normalized();
+                    normals.Write(MemoryMarshal.AsBytes(n.AsSpan()));
                     output.Write(label+"\n");output.Write(corner);output.Write(v.Length);output.Write(index.Length);
                     output.Write(MemoryMarshal.AsBytes(v.AsSpan()));
                     output.Write(MemoryMarshal.AsBytes(index.AsSpan()));
