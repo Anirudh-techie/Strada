@@ -162,6 +162,7 @@ cockpits are approximations. Credits and asset limitations are in Licenses/ASSET
 
 GHOST RACING
 G toggles the ghost and its live split. Recording stays on when hidden.
+In cockpit view, check the rear-view and driver-side mirrors as you pull ahead.
 Each car has separate ghosts for free drive, standing starts and flying laps.
 L starts Time Attack. Home returns to the grid. J opens records.
 Negative green is faster. The second split measures only the last 100 metres.

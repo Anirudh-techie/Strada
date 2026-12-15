@@ -193,7 +193,7 @@ public sealed partial class Cabin
         Tube(mount,new V(-.018f,-.039f,.002f),new V(.018f,-.039f,.002f),.0056f,satin);
         Tube(mount,new V(0,0,-.031f),new V(0,.125f,-.089f),.019f,suede);
         Part(mount,new QuadMesh{Size=new P(.253f,.077f),Material=reflect},new V(0,0,.0182f));
-        // A dedicated left mirror sees a different stretch of the lane.
+        // A dedicated driver-side mirror sees a different stretch of the lane.
         // The glass sits in front of its painted shell on the door stalk.
         sideMirror=new SubViewport{Size=new Vector2I(480,224),MeshLodThreshold=3.3f,Msaa3D=Viewport.Msaa.Disabled,UseTaa=false};
         owner.AddChild(sideMirror);
@@ -274,23 +274,25 @@ public sealed partial class Cabin
             gpu+=RenderingServer.ViewportGetMeasuredRenderTimeGpu(refreshWing?a:side);
         }
     }
-    public void Update(bool visible,CarState car,Controls controls,float lapTime)
+    public void Update(bool visible,CarState car,Controls controls,float lapTime,Coupe.GhostView ghost)
     {
-        both=visible&&!Frame.Visible;
+        bool ghostChanged=UpdateRearGhost(visible?ghost:default);
+        both=visible&&(!Frame.Visible||ghostChanged);
         if(visible!=Frame.Visible){
             Frame.Visible=visible;
             mirror.RenderTargetUpdateMode=sideMirror.RenderTargetUpdateMode=lcd.RenderTargetUpdateMode=visible?SubViewport.UpdateMode.Always:SubViewport.UpdateMode.Disabled;
         }
         if(!visible){if(aux!=null)aux.RenderTargetUpdateMode=SubViewport.UpdateMode.Disabled;return;}
         // Each independent mirror gets a new perspective every other frame.
-        // Prime both textures after a camera cut. The LCD always runs at full rate.
+        // Prime both textures after a camera cut or ghost change, including G while paused.
         refreshWing=!refreshWing;
         mirror.RenderTargetUpdateMode=both||!refreshWing?SubViewport.UpdateMode.Always:SubViewport.UpdateMode.Disabled;
         sideMirror.RenderTargetUpdateMode=both||refreshWing?SubViewport.UpdateMode.Always:SubViewport.UpdateMode.Disabled;
         var a=new Basis(V.Up,-car.Yaw)*new Basis(V.Right,car.Pitch)*new Basis(V.Back,car.Roll);
         Frame.Transform=new(a,car.Position+a*new V(-.34f*hand,Fleet.Id switch{1=>1.14f,2=>1.065f,3=>1.017f,4=>1.155f,_=>1.132f},Fleet.Id switch{1=>.04f,2=>.16f,3=>-.37f,4=>.13f,_=>-.215f}));
         back.GlobalTransform=new(a*new Basis(V.Up,PI)*new Basis(V.Right,-.061f),car.Position+a*new V(0,1.16f,1.94f));
-        leftRear.GlobalTransform=new(a*new Basis(V.Up,PI-.284f*hand)*new Basis(V.Right,-.103f),car.Position+a*new V(-.998f*hand,.917f,-.935f));
+        // Keep the trailing lane in the exposed glass, clear of the inboard A-pillar.
+        leftRear.GlobalTransform=new(a*new Basis(V.Up,PI-.092f*hand)*new Basis(V.Right,-.058f),car.Position+a*new V(-.998f*hand,.917f,-.935f));
         RoadUpdate(car,controls,lapTime);
         panel.Car=car;panel.In=controls;panel.Time=lapTime;panel.QueueRedraw();
         for(int k=0;k<2;k++){

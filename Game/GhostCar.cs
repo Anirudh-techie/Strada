@@ -44,15 +44,18 @@ public sealed partial class Coupe
             CastShadow=GeometryInstance3D.ShadowCastingSetting.Off,GIMode=GeometryInstance3D.GIModeEnum.Disabled};
         pivot.GetParent().AddChild(phantom);
     }
-    public void ShowGhost(GhostLap lap,Vector3 here,int camera){
+    // Sample playback once. The main and rear worlds share the mesh and pose.
+    public readonly record struct GhostView(Mesh Mesh,Transform3D Pose,float Fade);
+    public GhostView ShowGhost(GhostLap lap,Vector3 here,int camera){
         if(phantom==null&&lap.Visible&&lap.Available)BuildGhost();
-        if(phantom==null)return;
-        if(!lap.Playback(out var pose)){phantom.Hide();return;}
+        if(phantom==null)return default;
+        if(!lap.Playback(out var pose)){phantom.Hide();return default;}
         float dist=here.DistanceTo(pose.Origin);
         float alpha=Mathf.SmoothStep(camera==2?2.25f:1.35f,5.5f,dist)*(1-Mathf.SmoothStep(195,265,dist));
         phantom.Visible=alpha>.01f;
-        if(!phantom.Visible)return;
+        if(!phantom.Visible)return default;
         phantom.Transform=pose;
         spectral.SetShaderParameter("fade",alpha);
+        return new(phantom.Mesh,pose,alpha);
     }
 }

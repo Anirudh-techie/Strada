@@ -464,8 +464,8 @@ public partial class Passo : Node3D
         distance+=travelBack;
         elevation+=.056f*fore;
         rs.Update(state,r,camera,station*track.Ds);
-        if(!scout)rs.ShowGhost(attack.Ghost,state.Position,camera);
-        cabin.Update(camera==2,state,controls,attack.Enabled?(float)attack.Elapsed:lapTime);
+        var ghost=scout?default:rs.ShowGhost(attack.Ghost,state.Position,camera);
+        cabin.Update(camera==2,state,controls,attack.Enabled?(float)attack.Elapsed:lapTime,ghost);
         V eye=center-forward*distance+V.Up*(elevation-camPitch*distance)-right*(sideLoad*.165f);
         V aim=center+forward*5.1f+V.Up*(.36f+camPitch*5.1f);
         cam.Fov=(camera==0?44.5f:52)+Min(speed*.052f,4)+1.65f*rush+.78f*fore;

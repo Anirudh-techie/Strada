@@ -13,7 +13,7 @@
 
 On desktop, press **L** for Time Attack. **Home** starts a fresh attempt. **J** shows the per-car times. **G** hides or reveals the ghost and split panel without stopping recording. The first clean lap from the grid records the standing start. Continuing across the line starts a separate flying lap. Free drive also has its own record and replay. After a roadside reset, cross the start line before beginning a full free lap.
 
-The translucent car follows your previous run by elapsed time. It fades when you overlap and cannot collide with you. The large split compares first arrival at the same point on the course. Green negative numbers mean you are ahead. The second split covers only the last 100 metres, so you can see a good corner even when still behind overall.
+The translucent car follows your previous run by elapsed time. In the cockpit, check the rearview and driver-side mirrors as you pull ahead. In the browser, a rearview mirror appears during ghost playback. **G** toggles the ghost in every view. It fades when you overlap and cannot collide with you. The large split compares first arrival at the same point on the course. Green negative numbers mean you are ahead. The second split covers only the last 100 metres, so you can see a good corner even when still behind overall.
 
 A pre-update personal best retains its original time and splits. Older saves contain no poses. Until you match or beat that time, the fastest complete recorded run is marked **Recorded lap**. Desktop paths are sampled at 25 Hz from the 400 Hz simulation and stored alongside each record, with a 30 minute capture limit. Keep the whole per-car JSON file when backing up your PB. No personal data is shipped.
 

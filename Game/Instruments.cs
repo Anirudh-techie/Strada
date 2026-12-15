@@ -224,7 +224,8 @@ public partial class Instruments:Node2D
     public override void _Draw()
     {
         var size=GetViewportRect().Size;
-        DrawSetTransform((size-new P(1920,1080))*.5f);
+        var origin=(size-new P(1920,1080))*.5f;
+        DrawSetTransform(origin);
         if(Trial.Board){Records();return;}
         if(MouseCheck&&!Pause&&!Help){
             MouseTest();
@@ -236,10 +237,15 @@ public partial class Instruments:Node2D
             AssistStrip();
             Route();
             if(Start)Prompt();
-            else if(Feedback.Tyres.Show)SteeringReadout();
             PedalStrip();
+            if(Trial.Enabled&&!Trial.Moving)Label("Accelerate to start    ·    J   Records    ·    L   Free drive",960,1018,21,white,1);
+            // In right-hand-drive cockpits the rear-view mirror occupies the upper left.
+            bool right=View==2&&Fleet.RightHand;
+            if(right)DrawSetTransform(origin+new P(1920-2*48-400,0));
+            if(!Start&&Feedback.Tyres.Show)SteeringReadout();
             if(Trial.Enabled)Timing();
             GhostSplit();
+            if(right)DrawSetTransform(origin);
             if(!string.IsNullOrEmpty(Info))Label(Info,960,84,25,white,1);
         }
         if(Pause||Help)Guide();

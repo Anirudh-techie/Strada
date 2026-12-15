@@ -4,6 +4,7 @@ import fs from "node:fs"
 import path from "node:path"
 import {fileURLToPath,pathToFileURL} from "node:url"
 import assert from "node:assert/strict"
+import sharp from "sharp"
 const folder=fileURLToPath(new URL("./dist/",import.meta.url))
 const server=createServer((req,res)=>{
   const name=req.url==="/"?"index.html":path.basename(req.url)
@@ -29,7 +30,7 @@ try{
   await page.screenshot({path:".cache/web-grid.png"})
   await page.keyboard.down("w")
   await page.waitForFunction(()=>Number(document.querySelector("#speed").textContent)>22,null,{timeout:90000})
-  const stats=await page.evaluate(async()=>{
+  const drivingStats=duration=>page.evaluate(async duration=>{
     const gl=document.querySelector("canvas").getContext("webgl2")
     const ext=gl.getExtension("WEBGL_debug_renderer_info"),start=performance.now()
     let last=start,frames=[]
@@ -38,14 +39,14 @@ try{
       const now=performance.now()
       if(last>start+250)frames.push(now-last)
       last=now
-    }while(last-start<4250)
+    }while(last-start<duration)
     frames.sort((a,b)=>a-b)
     const ms=frames.reduce((a,b)=>a+b)/frames.length
     return {gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null,
       size:[gl.drawingBufferWidth,gl.drawingBufferHeight],frames:frames.length,
       meanMs:ms,p95Ms:frames[Math.floor(.95*frames.length)],maxMs:frames.at(-1),avgFps:1000/ms}
-  })
-  console.log("Driving",stats)
+  },duration)
+  console.log("Driving",await drivingStats(4250))
   await page.keyboard.up("w")
   await page.screenshot({path:".cache/web-drive.png"})
   console.log("Speed",await page.locator("#speed").textContent())
@@ -71,6 +72,33 @@ try{
   await page.mouse.wheel(0,-300)
   await page.waitForFunction(()=>parseFloat(document.querySelector("#delta").textContent)>.8)
   await page.screenshot({path:".cache/web-ghost.png"})
+  // Keep the test replay behind the player to exercise the rear-facing view.
+  await page.evaluate(()=>{
+    const key="strada.sp41.standing.1.rs",poses=JSON.parse(localStorage.getItem(key))
+    for(const pose of poses)pose[0]*=1.21
+    localStorage.setItem(key,JSON.stringify(poses))
+  })
+  await page.keyboard.press("r")
+  await page.keyboard.down("w")
+  console.log("Racing ghost with mirror",await drivingStats(3100))
+  await page.waitForFunction(()=>parseFloat(document.querySelector("#delta").textContent)<-.55)
+  await page.keyboard.up("w")
+  await page.screenshot({path:".cache/web-mirror.png"})
+  await page.keyboard.press("g")
+  await page.getByText("G · Ghost off").waitFor()
+  await page.screenshot({path:".cache/web-mirror-off.png"})
+  // Compare the glass, away from the HUD, against the same area with G off.
+  async function ghostPixels(file){
+    const rgb=await sharp(file).extract({left:840,top:58,width:240,height:132})
+      .removeAlpha().raw().toBuffer()
+    let count=0
+    for(let i=0;i<rgb.length;i+=3){
+      if(rgb[i+2]>rgb[i]+42&&rgb[i+1]>rgb[i]+34&&rgb[i+2]>124)count++
+    }
+    return count
+  }
+  const on=await ghostPixels(".cache/web-mirror.png"),off=await ghostPixels(".cache/web-mirror-off.png")
+  assert(on>off+250,`Expected the trailing ghost in the mirror (on ${on}, off ${off})`)
   assert.equal(errors.length,0)
   console.log("Browser smoke passed")
 }finally{await browser?.close();server.close()}

@@ -44,7 +44,7 @@ async function main(){
     if(/^Digit[1-5]$/.test(k))reset(Number(k.at(-1))-1)
     if(k==="KeyC")prefs.high=!prefs.high
     if(k==="KeyM")prefs.mute=!prefs.mute
-    if(k==="KeyG")prefs.ghost=!prefs.ghost
+    if(k==="KeyG"){prefs.ghost=!prefs.ghost;asleep=false}
     if(["KeyC","KeyG","KeyM"].includes(k))save()
     if(k==="KeyM")notice=performance.now()+1100
     if(!paused)held.add(k)

@@ -25,7 +25,31 @@ function geometry(p,uv,idx,colors){
 export async function model(id,data,detail,probe){
   const base=new T.Group(),wheels=[],ghost=new T.Group()
   const bodyTick=await detailedCar(id,detail,base,wheels,probe)
-  const ice=new T.MeshBasicMaterial({color:0x6ddbf3,depthWrite:false,transparent:true,opacity:.21})
+  // Keep the windows and rubber distinct even at mirror resolution.
+  const ghostFade={value:0}
+  const ice=[1,.31,.66].map(tint=>new T.ShaderMaterial({
+    transparent:true,depthWrite:false,uniforms:{fade:ghostFade,tint:{value:tint}},
+    vertexShader:`
+      varying vec3 n,eye;
+      void main(){
+        n=normalMatrix*normal;
+        vec4 mv=modelViewMatrix*vec4(position,1.);
+        eye=-mv.xyz;
+        gl_Position=projectionMatrix*mv;
+      }`,
+    fragmentShader:`
+      uniform float fade,tint;
+      varying vec3 n,eye;
+      void main(){
+        vec3 normal=normalize(n);
+        float rim=pow(1.-clamp(dot(normal,normalize(eye)),0.,1.),3.);
+        float key=max(dot(normal,normalize(vec3(.36,.91,.27))),0.);
+        vec3 c=mix(vec3(.035,.34,.48),vec3(.35,.89,1.),rim+.2*key)*tint;
+        gl_FragColor=vec4(c,fade*(.17+.35*rim+.11*key));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }))
   let ptr=0
   while(ptr<data.byteLength){
     const [hub,kind,n,l]=new Int32Array(data,ptr,4);ptr+=16
@@ -33,7 +57,8 @@ export async function model(id,data,detail,probe){
     g.setAttribute("position",new T.BufferAttribute(new Float32Array(data,ptr,n*3),3));ptr+=12*n
     g.setIndex(new T.BufferAttribute(new Uint32Array(data,ptr,l),1));ptr+=4*l
     g.computeVertexNormals()
-    mesh(ghost,g,ice,false)
+    // The PB is also visible to the rear camera, but never to the paint probe.
+    mesh(ghost,g,ice[kind===0?0:kind<=2?1:2],false).layers.enable(3)
   }
   const ao=document.createElement("canvas");ao.width=ao.height=128
   const ctx=ao.getContext("2d"),fade=ctx.createRadialGradient(64,64,12,64,64,64)
@@ -56,10 +81,58 @@ export async function model(id,data,detail,probe){
     ghost.visible=!!other
     if(other){
       ghost.position.set(other[2],other[3],other[4]);ghost.rotation.set(other[6],-other[5],other[7],"YXZ")
-      ice.opacity=.24*smooth(1.3,5.5,ghost.position.distanceTo(base.position))
-      ghost.visible=ice.opacity>.004
+      const distance=ghost.position.distanceTo(base.position)
+      ghostFade.value=smooth(1.3,5.5,distance)*(1-smooth(195,265,distance))
+      ghost.visible=ghostFade.value>.01
     }
+    return !!other
   }}
+}
+
+// A small rear window for chase-camera races. Use the scenery layers from
+// the reflection probe, plus the ghost, without drawing the player's shell.
+function rearView(renderer,scene){
+  const camera=new T.PerspectiveCamera(24,4,.32,2400)
+  camera.layers.set(2);camera.layers.enable(3)
+  const target=new T.WebGLRenderTarget(768,192,{type:T.HalfFloatType})
+  const lens=new T.OrthographicCamera(-1,1,1,-1,0,1)
+  const rect=new T.Vector4(),turn=new T.Quaternion().setFromEuler(new T.Euler(-.061,PI,0,"YXZ"))
+  const glass=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    depthTest:false,depthWrite:false,uniforms:{rear:{value:target.texture}},
+    vertexShader:"varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader:`
+      varying vec2 coord;
+      uniform sampler2D rear;
+      void main(){
+        vec2 p=coord-.5;
+        vec2 q=abs(p)*vec2(4.,1.)-vec2(1.92,.42);
+        float edge=.08-length(max(q,0.))-min(max(q.x,q.y),0.);
+        if(edge<0.)discard;
+        vec2 uv=.5+p*vec2(-.97,.97)*(1.+.054*dot(p,p));
+        vec3 reflected=texture2D(rear,uv).rgb*vec3(.78,.87,.94);
+        vec3 trim=vec3(.009,.014,.017)+.06*exp(-abs(edge-.012)*220.);
+        gl_FragColor=vec4(mix(trim,reflected,smoothstep(.026,.04,edge)),1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }))
+  glass.frustumCulled=false
+  return car=>{
+    camera.position.set(0,1.23,1.24).applyQuaternion(car.quaternion).add(car.position)
+    camera.quaternion.copy(car.quaternion).multiply(turn)
+    renderer.getViewport(rect)
+    renderer.setRenderTarget(target)
+    renderer.render(scene,camera)
+    renderer.setRenderTarget(null)
+    const width=Math.round(Math.min(rect.z*.34,rect.w*1.78)),height=Math.round(width/4)
+    const x=rect.z<820?rect.z*.97-width:(rect.z-width)/2
+    renderer.setViewport(Math.round(x),Math.round(rect.w*.96-height),width,height)
+    const clear=renderer.autoClear
+    renderer.autoClear=false
+    renderer.render(glass,lens)
+    renderer.autoClear=clear
+    renderer.setViewport(rect)
+  }
 }
 async function texture(path,linear=false){
   const t=await new T.TextureLoader().loadAsync(window.stradaFiles?.[path]??path)
@@ -218,10 +291,11 @@ export async function createView(canvas,track,resources){
   const rain=new T.LineSegments(g,new T.LineBasicMaterial({color:0xdaecff,transparent:true,depthWrite:false}))
   scene.add(rain)
   const spray=tyreSpray(scene)
+  const rear=rearView(renderer,scene)
   return (r,delta,ghost,high)=>{
     const {s,id,speed}=r
     for(const [i,c] of cars.entries()){c.base.visible=id===i;if(id!==i)c.ghost.visible=false}
-    const car=cars[id];car.paint(r,ghost,delta)
+    const car=cars[id],playing=car.paint(r,ghost,delta)
     const center=car.base.position
     if(yaw===null||r.t<.04){yaw=s[3];pitch=s[8]}
     const target=s[3]+.42*Math.atan2(s[5],Math.max(4,Math.abs(s[4])))
@@ -260,5 +334,6 @@ export async function createView(canvas,track,resources){
     renderer.shadowMap.needsUpdate=true
     if(composite)composite(scene,delta,wet,speed)
     else renderer.render(scene,camera)
+    if(playing)rear(car.base)
   }
 }

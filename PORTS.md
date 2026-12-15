@@ -57,6 +57,10 @@ The five checked-in Game/Ghosts meshes are baked in chassis space from the assem
 .cache\py\Scripts\python.exe Tools/pack_shells.py
 ```
 
+## Checking the ghost in mirrors
+
+Run `Tools/lap_checks.py` first to produce isolated laps, then run `.cache\py\Scripts\python.exe Tools/mirror_checks.py` with Pillow and NumPy installed. The Windows check moves a test replay 410 ms behind and 1.1 m toward the driver's side. It checks for the ghost in the rearview and wing mirrors of each car and checks an empty run in the Porsche. Screenshots go to `.cache/mirrors-*`. The browser smoke test drives ahead of a slowed replay and checks the rearview strip with **G** on and off.
+
 ## Verification for v1.0.0
 
 All times below come from the repeatable test driver. The web driver uses one signed pedal input. The recorded times are for regression testing only.

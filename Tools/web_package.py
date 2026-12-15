@@ -16,6 +16,7 @@ Choose a car with 1 to 5. Accelerate to start a standing lap. R restarts.
 Use W / S or scroll for pedals, Shift for fine scroll, middle click to coast.
 A / D steers, or click the road and move the mouse. Escape releases the pointer.
 C changes the camera, M toggles audio, P pauses, G hides the ghost and splits.
+With a recorded ghost, the rear-view mirror shows the car as you pull ahead.
 Negative green is faster. The second split shows just the last 100 metres.
 A clean finish records your ghost. Contact or leaving the track invalidates the lap.
 This edition uses the shared WebAssembly vehicle physics with a lighter WebGL

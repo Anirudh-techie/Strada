@@ -29,7 +29,6 @@ public partial class Instruments
             float f=Math.Clamp(Index*3f/Course.N-k,0,1);
             Bar(54+110*k,175,107,3,new Color(white,.24f));Bar(54+110*k,175,107*f,3,hue);
         }
-        if(!Trial.Moving)Label("Accelerate to start    ·    J   Records    ·    L   Free drive",960,1018,21,white,1);
         if(Trial.Hold>0){
             Bar(48,186,400,47,new Color(ink,.85f));
             Label(Trial.Notice,68,217,21,Trial.Record||Trial.Delta<0?good:Trial.Invalid?alert:white);
